@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, :root { height: 100%; }
+
+:root {
+  --panel: #0b1220;
+  --panel-2: #0e1628;
+  --border: #24395b;
+}
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background-color: rgba(120,120,120,0.4); border-radius: 9999px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
