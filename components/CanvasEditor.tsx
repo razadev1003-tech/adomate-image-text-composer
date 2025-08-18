@@ -56,7 +56,7 @@ export default function CanvasEditor() {
     const img = new Image();
     img.onload = () => setBgImg(img);
     img.src = bg.dataUrl;
-  }, [bg, bg.dataUrl]);
+  }, [bg, bg?.dataUrl]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
