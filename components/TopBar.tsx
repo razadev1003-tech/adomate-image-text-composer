@@ -12,7 +12,7 @@ export default function TopBar() {
     <header className="h-12 border-b border-slate-800 bg-slate-900/70 backdrop-blur flex items-center justify-between px-4">
       <div className="flex items-center gap-2">
         <span className="font-semibold">Image Text Composer</span>
-        <span className="text-xs opacity-70">Next.js • React Konva • Zustand</span>
+        <span className="text-xs opacity-70">Built for Adomate using Next.js • React Konva • Zustand</span>
       </div>
       <div className="flex items-center gap-2">
         <button className="px-3 py-1 text-sm rounded-md bg-slate-800 border border-slate-700 disabled:opacity-50" onClick={undo} disabled={!canUndo} title="Undo (Ctrl/Cmd+Z)">Undo</button>
