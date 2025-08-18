@@ -2,7 +2,7 @@
 import { useEditorStore } from '@/lib/store';
 
 export default function FontUploader() {
-  const register = useEditorStore(s => s.registerCustomFont);
+  const register = useEditorStore((s: { registerCustomFont: any; }) => s.registerCustomFont);
 
   const onChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

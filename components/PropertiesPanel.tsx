@@ -3,13 +3,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { useEditorStore } from '@/lib/store';
 
 export default function PropertiesPanel() {
-  const selectedIds = useEditorStore(s => s.selectedIds);
-  const layers = useEditorStore(s => s.layers);
-  const update = useEditorStore(s => s.updateLayer);
+  const selectedIds = useEditorStore((s: { selectedIds: any; }) => s.selectedIds);
+  const layers = useEditorStore((s: { layers: any; }) => s.layers);
+  const update = useEditorStore((s: { updateLayer: any; }) => s.updateLayer);
   const multi = selectedIds.length > 1;
-  const customFonts = useEditorStore(s => s.customFonts);
+  const customFonts = useEditorStore((s: { customFonts: any; }) => s.customFonts);
 
-  const selected = useMemo(() => layers.filter(l => selectedIds.includes(l.id)), [layers, selectedIds]);
+  const selected = useMemo(() => layers.filter((l: { id: any; }) => selectedIds.includes(l.id)), [layers, selectedIds]);
   const layer: any = selected[0];
 
   const [fonts, setFonts] = useState<{family: string, variants: string[], category: string}[]>([]);

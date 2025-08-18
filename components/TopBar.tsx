@@ -2,11 +2,11 @@
 import { useEditorStore } from '@/lib/store';
 
 export default function TopBar() {
-  const exportPNG = useEditorStore(s => s.exportPNG);
-  const undo = useEditorStore(s => s.undo);
-  const redo = useEditorStore(s => s.redo);
-  const canUndo = useEditorStore(s => s.canUndo);
-  const canRedo = useEditorStore(s => s.canRedo);
+  const exportPNG = useEditorStore((s: { exportPNG: any; }) => s.exportPNG);
+  const undo = useEditorStore((s: { undo: any; }) => s.undo);
+  const redo = useEditorStore((s: { redo: any; }) => s.redo);
+  const canUndo = useEditorStore((s: { canUndo: any; }) => s.canUndo);
+  const canRedo = useEditorStore((s: { canRedo: any; }) => s.canRedo);
 
   return (
     <header className="h-12 border-b border-slate-800 bg-slate-900/70 backdrop-blur flex items-center justify-between px-4">

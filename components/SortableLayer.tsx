@@ -6,11 +6,11 @@ import clsx from 'classnames';
 
 export default function SortableLayer({ layer }: { layer: any }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: layer.id });
-  const select = useEditorStore(s => s.selectOnly);
-  const toggleLock = useEditorStore(s => s.toggleLock);
-  const removeLayer = useEditorStore(s => s.removeLayer);
-  const duplicateLayer = useEditorStore(s => s.duplicateLayer);
-  const isSelected = useEditorStore(s => s.selectedIds.includes(layer.id));
+  const select = useEditorStore((s: { selectOnly: any; }) => s.selectOnly);
+  const toggleLock = useEditorStore((s: { toggleLock: any; }) => s.toggleLock);
+  const removeLayer = useEditorStore((s: { removeLayer: any; }) => s.removeLayer);
+  const duplicateLayer = useEditorStore((s: { duplicateLayer: any; }) => s.duplicateLayer);
+  const isSelected = useEditorStore((s: { selectedIds: string | any[]; }) => s.selectedIds.includes(layer.id));
 
   const style: React.CSSProperties = { transform: CSS.Transform.toString(transform), transition };
 

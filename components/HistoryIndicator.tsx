@@ -2,8 +2,8 @@
 import { useEditorStore } from '@/lib/store';
 
 export default function HistoryIndicator() {
-  const history = useEditorStore(s => s.history);
-  const pointer = useEditorStore(s => s.historyPointer);
+  const history = useEditorStore((s: { history: any; }) => s.history);
+  const pointer = useEditorStore((s: { historyPointer: any; }) => s.historyPointer);
   const total = history.length;
   const current = pointer + 1;
   return (

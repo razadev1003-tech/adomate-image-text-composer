@@ -3,7 +3,7 @@ import { useCallback } from 'react';
 import { useEditorStore } from '@/lib/store';
 
 export default function DropZone() {
-  const setBg = useEditorStore(s => s.setBackground);
+  const setBg = useEditorStore((s: { setBackground: any; }) => s.setBackground);
 
   const onDrop = useCallback((e: React.DragEvent) => {
     e.preventDefault();

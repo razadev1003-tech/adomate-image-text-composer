@@ -38,14 +38,14 @@ function arcPath(cx:number, cy:number, r:number, startDeg:number, endDeg:number)
 }
 
 export default function CanvasEditor() {
-  const bg = useEditorStore(s => s.background);
-  const layers = useEditorStore(s => s.layers) as L[];
-  const selectedIds = useEditorStore(s => s.selectedIds);
-  const update = useEditorStore(s => s.updateLayer);
-  const selectOnly = useEditorStore(s => s.selectOnly);
-  const selectAdd = useEditorStore(s => s.selectAdd);
-  const clearSel = useEditorStore(s => s.clearSelection);
-  const nudge = useEditorStore(s => s.nudgeSelection);
+  const bg = useEditorStore((s: { background: any; }) => s.background);
+  const layers = useEditorStore((s: { layers: any; }) => s.layers) as L[];
+  const selectedIds = useEditorStore((s: { selectedIds: any; }) => s.selectedIds);
+  const update = useEditorStore((s: { updateLayer: any; }) => s.updateLayer);
+  const selectOnly = useEditorStore((s: { selectOnly: any; }) => s.selectOnly);
+  const selectAdd = useEditorStore((s: { selectAdd: any; }) => s.selectAdd);
+  const clearSel = useEditorStore((s: { clearSelection: any; }) => s.clearSelection);
+  const nudge = useEditorStore((s: { nudgeSelection: any; }) => s.nudgeSelection);
   const { containerRef, scale } = useContainerScale(bg);
   const stageRef = useRef<any>(null);
   const trRef = useRef<any>(null);
@@ -247,9 +247,9 @@ export default function CanvasEditor() {
                   if (dragState.current && dragState.current.origins[layer.id]) {
                     const dx = pos.x - dragState.current.origins[layer.id].x;
                     const dy = pos.y - dragState.current.origins[layer.id].y;
-                    const others = useEditorStore.getState().selectedIds.filter(id => id !== layer.id);
+                    const others = useEditorStore.getState().selectedIds.filter((id: string) => id !== layer.id);
                     useEditorStore.getState().updateLayer(others, {});
-                    others.forEach(id => {
+                    others.forEach((id: string) => {
                       const l = layers.find(ll => ll.id === id)!;
                       l && e.target.getLayer().findOne(`#${id}`)?.position({ x: dragState.current!.origins[id].x + dx, y: dragState.current!.origins[id].y + dy });
                     });
@@ -261,9 +261,9 @@ export default function CanvasEditor() {
                   if (dragState.current && dragState.current.origins[layer.id]) {
                     const dx = pos.x - dragState.current.origins[layer.id].x;
                     const dy = pos.y - dragState.current.origins[layer.id].y;
-                    const others = useEditorStore.getState().selectedIds.filter(id => id !== layer.id);
-                    const patches = others.map(id => ({ id, x: dragState.current!.origins[id].x + dx, y: dragState.current!.origins[id].y + dy }));
-                    patches.forEach(p => useEditorStore.getState().updateLayer([p.id], { x: p.x, y: p.y }));
+                    const others = useEditorStore.getState().selectedIds.filter((id: string) => id !== layer.id);
+                    const patches = others.map((id: string | number) => ({ id, x: dragState.current!.origins[id].x + dx, y: dragState.current!.origins[id].y + dy }));
+                    patches.forEach((p: { id: any; x: any; y: any; }) => useEditorStore.getState().updateLayer([p.id], { x: p.x, y: p.y }));
                   }
                   setEdgeGuides([]); setSnapX(null); setSnapY(null);
                   dragState.current = null;

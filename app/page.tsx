@@ -13,8 +13,8 @@ import FontUploader from '@/components/FontUploader';
 const CanvasEditor = dynamic(() => import('@/components/CanvasEditor'), { ssr: false });
 
 export default function Page() {
-  const bg = useEditorStore(s => s.background);
-  const reset = useEditorStore(s => s.resetAll);
+  const bg = useEditorStore((s: { background: any; }) => s.background);
+  const reset = useEditorStore((s: { resetAll: any; }) => s.resetAll);
   const [isDesktop, setIsDesktop] = useState(true);
 
   useEffect(() => {
