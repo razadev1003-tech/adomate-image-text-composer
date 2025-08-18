@@ -85,9 +85,11 @@ pnpm test:watch  # watch mode
 pnpm coverage    # coverage report (text + html)
 ```
 
-
 ## 📝 Notes & Trade-offs
 - TextPath renders smoothly onscreen; export uses a char-by-char arc to avoid SVG parsing overhead. For complex paths, we could switch to parsing SVG commands at export time.
 - Smart spacing is implemented as **edge/center snapping**.
 - Multi-select group **resize** uses Konva Transformer across nodes; **group drag** is implemented by propagating deltas.
 - Custom fonts are session-only for privacy and to avoid storing binary data.
+
+### 📝 Why is canvas in devDependencies?
+During server builds, certain react-konva deep imports may resolve Konva’s node entry, which expects the native canvas module. Adding canvas as a devDependency satisfies that resolution. The app still uses Konva’s browser build on the client, so canvas is not bundled into the browser code.
