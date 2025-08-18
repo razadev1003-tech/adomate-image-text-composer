@@ -8,32 +8,32 @@ A desktop-only, single-page image/text editor built with **Next.js + TypeScript*
 
 1) **Install dependencies**
 ```bash
-npm i
-# or: pnpm i / yarn
+npm i -g pnpm
+pnpm install
 ```
 
 2) **Environment variables**
 ```bash
 cp .env.example .env
-# Fill in GOOGLE_FONTS_API_KEY=...
+# Fill in the GOOGLE_FONTS_API_KEY and NEXT_PUBLIC_APP_NAME
 ```
 
 3) **Run the dev server**
 ```bash
-npm run dev
+pnpm dev
 # opens http://localhost:3000  (desktop width ≥ 1024px)
 ```
 
 4) **Available scripts**
 ```bash
-npm run dev        # start Next.js dev server (hot reload)
-npm run build      # production build
-npm run start      # start production server (after build)
-npm run lint       # run ESLint
-npm run typecheck  # run TypeScript type-checking (no emit)
-npm run test       # Vitest unit/integration tests
-npm run test:watch # watch mode
-npm run coverage   # test coverage report
+pnpm dev        # start Next.js dev server (hot reload)
+pnpm build      # production build
+pnpm start      # start production server (after build)
+pnpm lint       # run ESLint
+pnpm typecheck  # run TypeScript type-checking (no emit)
+pnpm test       # Vitest unit/integration tests
+pnpm test:watch # watch mode
+pnpm coverage   # test coverage report
 ```
 
 ## ✨ Features
@@ -54,7 +54,7 @@ npm run coverage   # test coverage report
 - Add env vars: `GOOGLE_FONTS_API_KEY` (required), `NEXT_PUBLIC_APP_NAME` (optional)
 - Click Deploy
 
-> If fonts list fails to load, verify your Google Fonts Developer API key under **Project → Settings → Environment Variables**.
+> If fonts list fails to load, check the Google Fonts Developer API key under **Project → Settings → Environment Variables**.
 
 ## 🧱 Architecture
 - `app/` — App Router + API
@@ -80,19 +80,11 @@ Use the left panel **Custom font** input to upload `.ttf/.otf/.woff/.woff2`. Fon
 ## ✅ Testing
 Run unit/component tests with Vitest + React Testing Library:
 ```bash
-npm run test        # one-off
-npm run test:watch  # watch mode
-npm run coverage    # coverage report (text + html)
+pnpm test        # one-off
+pnpm test:watch  # watch mode
+pnpm coverage    # coverage report (text + html)
 ```
 
-## 🎯 Demo Plan (≤ 3 minutes)
-1. Open the app on desktop, **Upload PNG**.
-2. **+ Text** → change font via Google Fonts dropdown; adjust color, size, weight.
-3. **Snap** to center; **nudge** with arrows; **Undo/Redo**.
-4. **+ Curved** → tweak radius and angles for a logo-like arc.
-5. **Shift-select** two layers → **marquee** multiple elements → drag to move group.
-6. **Upload custom font** → apply it to a layer instantly.
-7. **Export PNG** → verify resolution equals the original image.
 
 ## 📝 Notes & Trade-offs
 - TextPath renders smoothly onscreen; export uses a char-by-char arc to avoid SVG parsing overhead. For complex paths, we could switch to parsing SVG commands at export time.
