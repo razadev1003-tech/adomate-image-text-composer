@@ -21,7 +21,7 @@ function useContainerScale(bg: { width: number, height: number } | null) {
     fn();
     window.addEventListener('resize', fn);
     return () => window.removeEventListener('resize', fn);
-  }, [bg?.width, bg?.height]);
+  }, [bg?.width, bg?.height, bg]);
   return { containerRef, scale };
 }
 
@@ -56,7 +56,7 @@ export default function CanvasEditor() {
     const img = new Image();
     img.onload = () => setBgImg(img);
     img.src = bg.dataUrl;
-  }, [bg?.dataUrl]);
+  }, [bg, bg.dataUrl]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -274,6 +274,7 @@ export default function CanvasEditor() {
                 const t = layer as TextLayer;
                 return (
                   <KText
+                    key={commonProps.key}
                     {...commonProps}
                     text={t.text}
                     align={t.align}
@@ -306,6 +307,7 @@ export default function CanvasEditor() {
                 const path = arcPath(cx, cy, c.radius, c.startAngle, c.endAngle);
                 return (
                   <TextPath
+                    key={commonProps.key}
                     {...commonProps}
                     data={path}
                     text={c.text}

@@ -1,8 +1,6 @@
 # Image Text Composer — Adomate Coding Challenge
 
-A desktop-only, single-page image/text editor built with **Next.js + TypeScript**, **React Konva**, and **Zustand**. Upload PNG, add/edit text layers (including **curved text**), reorder, lock, **multi-select** with marquee, **snap to center/edges**, **nudge** precisely, and export PNG at the **original image dimensions**. Includes **custom font upload** (TTF/OTF/WOFF).
-
-> Designed for quick review: minimal UI, clean code, strong comments, and a short demo outline.
+A desktop-only, single-page image/text editor built with **Next.js + TypeScript**, **React Konva**, and **Zustand**.
 
 ## 🧪 Quick Start
 
@@ -101,6 +99,3 @@ npm run coverage    # coverage report (text + html)
 - Smart spacing is implemented as **edge/center snapping**.
 - Multi-select group **resize** uses Konva Transformer across nodes; **group drag** is implemented by propagating deltas.
 - Custom fonts are session-only for privacy and to avoid storing binary data.
-
-## 📄 License
-MIT for code. Google Fonts are subject to their respective licenses.
